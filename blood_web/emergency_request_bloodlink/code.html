@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency Blood Request - BloodLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary-container": "#0770cc",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary": "#af101a",
+                        "secondary-container": "#dfe0e0",
+                        "outline": "#8f6f6c",
+                        "surface": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed-variant": "#930010",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-fixed": "#001c3a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#410003",
+                        "on-tertiary-container": "#f0f4ff",
+                        "primary-container": "#d32f2f",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#0058a2",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#5b403d",
+                        "primary-fixed": "#ffdad6",
+                        "on-background": "#1a1c1c",
+                        "outline-variant": "#e4beba",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed": "#d4e3ff",
+                        "tertiary-fixed-dim": "#a5c8ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#616363",
+                        "on-tertiary-fixed-variant": "#004786",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-tint": "#ba1a20",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb3ac",
+                        "inverse-surface": "#2f3131",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fff2f0",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+        /* Tonal Shadows */
+        .shadow-surface-1 { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+        .shadow-surface-2 { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
+        
+        /* Subtle pulse for high urgency */
+        @keyframes pulse-urgent {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .urgent-pulse { animation: pulse-urgent 2s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface-container-high docked full-width top-0 shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky z-50">
+<div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+<!-- Brand -->
+<div class="flex items-center gap-xs cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed text-headline-md">bloodtype</span>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">BloodLink</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-md font-label-md text-label-md">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors transition-all duration-200 ease-in-out" href="#">Home</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors transition-all duration-200 ease-in-out" href="#">Find Donors</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors transition-all duration-200 ease-in-out" href="#">Register</a>
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary font-bold pb-1 transition-all duration-200 ease-in-out" href="#">Emergency</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors transition-all duration-200 ease-in-out" href="#">About</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors transition-all duration-200 ease-in-out" href="#">Contact</a>
+</div>
+<!-- Primary Action -->
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md px-md py-sm rounded-lg transition-colors flex items-center gap-xs">
+                Donate Now
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-lg flex flex-col lg:flex-row gap-lg">
+<!-- Left Column: Form -->
+<section class="flex-1 w-full flex flex-col gap-md">
+<!-- Headline & Trust Box -->
+<div class="mb-sm">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-error text-headline-lg urgent-pulse">warning</span>
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-background">Submit an Emergency Blood Request</h1>
+</div>
+<p class="font-body-lg text-body-lg text-secondary mb-md">Fill out the details below immediately. Our system will alert compatible nearby donors.</p>
+<div class="bg-surface-container-low border border-surface-variant rounded-lg p-sm flex items-center gap-sm shadow-surface-1">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All requests are verified by our team to ensure safety and authenticity.</span>
+</div>
+</div>
+<!-- The Form (Bento/Card style) -->
+<form class="bg-surface rounded-xl shadow-surface-1 p-md flex flex-col gap-md border border-surface-variant">
+<!-- Patient Info Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="patientName">Patient Name</label>
+<input class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all" id="patientName" placeholder="Full Legal Name" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="bloodGroup">Blood Group</label>
+<select class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md text-primary font-bold focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all appearance-none cursor-pointer" id="bloodGroup">
+<option disabled="" selected="" value="">Select Group</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="units">Units</label>
+<input class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all" id="units" max="20" min="1" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+<!-- Hospital & Location -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="hospitalName">Hospital Name</label>
+<input class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all" id="hospitalName" placeholder="Exact Hospital Name" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background">Hospital Location</label>
+<!-- Map Visual Integration -->
+<div class="relative w-full h-48 rounded-lg overflow-hidden border border-outline shadow-sm group">
+<img class="w-full h-full object-cover" data-alt="A modern, highly detailed digital map interface showing a city grid. The map is in a light mode aesthetic with soft whites, light grays, and pale blue water features. A distinct, glowing red pin marker indicates a hospital location in the center, conveying emergency context." data-location="City Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgqLC2-qF_tTVluc-JByLErB_mBiLdMoMx4fNeytQgnW7gadTyYs3qWHHEgRFCwPyjCZxZUd3YmitcsVlXZqLTuZYz6GRjm36umj1f_7g8IWAZEJWeiTEmmWBOGN65tRRVEwvlgWuqyOfSRZEVvRvxGsqT4ba-Q_gub9jSRf6NQcuwuExhxNJlamxsN5l8bCCLqZplGN3Nsm9AJcxfSVPT3fiT490nEkfQDyx1DJColqQ4najf_f_d"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/60 to-transparent flex items-end p-sm">
+<button class="bg-surface text-on-surface font-label-sm px-sm py-xs rounded flex items-center gap-xs hover:bg-surface-variant transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-tertiary text-sm">location_on</span>
+                                 Pin Location
+                             </button>
+</div>
+</div>
+</div>
+<!-- Contact Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="contactPerson">Contact Person</label>
+<input class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all" id="contactPerson" placeholder="Name of Requestor" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background" for="phone">Phone Number</label>
+<input class="border border-outline bg-surface rounded-lg p-sm font-body-md text-body-md focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed outline-none transition-all" id="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<!-- Urgency Level Toggle -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-background">Urgency Level</label>
+<div class="flex gap-sm w-full">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="urgency" type="radio" value="high"/>
+<div class="w-full text-center py-sm rounded-lg border border-outline peer-checked:bg-error peer-checked:text-on-error peer-checked:border-error transition-all font-label-md text-label-md bg-surface text-on-surface-variant shadow-sm hover:bg-surface-variant">
+                                High (Immediate)
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="urgency" type="radio" value="medium"/>
+<div class="w-full text-center py-sm rounded-lg border border-outline peer-checked:bg-[#FF8C00] peer-checked:text-white peer-checked:border-[#FF8C00] transition-all font-label-md text-label-md bg-surface text-on-surface-variant shadow-sm hover:bg-surface-variant">
+                                Medium (24h)
+                            </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="urgency" type="radio" value="low"/>
+<div class="w-full text-center py-sm rounded-lg border border-outline peer-checked:bg-tertiary peer-checked:text-on-tertiary peer-checked:border-tertiary transition-all font-label-md text-label-md bg-surface text-on-surface-variant shadow-sm hover:bg-surface-variant">
+                                Low (48h+)
+                            </div>
+</label>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="mt-sm w-full bg-primary hover:bg-primary-container text-on-primary font-headline-md text-[20px] py-[16px] rounded-lg shadow-surface-2 transition-all flex justify-center items-center gap-sm" type="submit">
+<span class="material-symbols-outlined">campaign</span>
+                    Broadcast Emergency Request
+                </button>
+</form>
+</section>
+<!-- Right Column: Live Feed -->
+<aside class="w-full lg:w-[400px] flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-background flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">sensors</span>
+                    Live Requests
+                </h2>
+<span class="bg-primary/10 text-primary font-label-sm px-2 py-1 rounded-full">Updated Live</span>
+</div>
+<div class="flex flex-col gap-sm overflow-y-auto max-h-[800px] pr-2 custom-scrollbar">
+<!-- Feed Item 1 -->
+<div class="bg-surface rounded-lg shadow-surface-1 p-md border-l-4 border-error flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2">
+<span class="bg-error text-on-error font-label-sm px-2 py-1 rounded-sm text-[10px] uppercase tracking-wider">Urgent</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-lg text-[28px] leading-tight text-primary font-bold">O-</span>
+<span class="font-label-sm text-secondary">3 Units Required</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-xs">
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">local_hospital</span>
+                            City General Hospital
+                        </div>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                            Posted 12 mins ago
+                        </div>
+</div>
+<button class="mt-xs w-full bg-surface-variant hover:bg-tertiary hover:text-on-tertiary text-on-surface border border-outline-variant font-label-md py-sm rounded transition-colors">
+                        View Details
+                    </button>
+</div>
+<!-- Feed Item 2 -->
+<div class="bg-surface rounded-lg shadow-surface-1 p-md border-l-4 border-[#FF8C00] flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2">
+<span class="bg-[#FF8C00] text-white font-label-sm px-2 py-1 rounded-sm text-[10px] uppercase tracking-wider">Medium</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-lg text-[28px] leading-tight text-primary font-bold">A+</span>
+<span class="font-label-sm text-secondary">1 Unit Required</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-xs">
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">local_hospital</span>
+                            Mercy Clinic North
+                        </div>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                            Posted 45 mins ago
+                        </div>
+</div>
+<button class="mt-xs w-full bg-surface-variant hover:bg-tertiary hover:text-on-tertiary text-on-surface border border-outline-variant font-label-md py-sm rounded transition-colors">
+                        View Details
+                    </button>
+</div>
+<!-- Feed Item 3 -->
+<div class="bg-surface rounded-lg shadow-surface-1 p-md border-l-4 border-error flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2">
+<span class="bg-error text-on-error font-label-sm px-2 py-1 rounded-sm text-[10px] uppercase tracking-wider">Urgent</span>
+</div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-headline-lg text-[28px] leading-tight text-primary font-bold">AB-</span>
+<span class="font-label-sm text-secondary">4 Units Required</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs mt-xs">
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">local_hospital</span>
+                            St. Jude Medical Center
+                        </div>
+<div class="flex items-center gap-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                            Posted 1 hr ago
+                        </div>
+</div>
+<button class="mt-xs w-full bg-surface-variant hover:bg-tertiary hover:text-on-tertiary text-on-surface border border-outline-variant font-label-md py-sm rounded transition-colors">
+                        View Details
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface full-width bottom-0 mt-auto">
+<div class="w-full py-lg px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Brand/Copyright -->
+<div class="flex flex-col gap-sm">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">BloodLink</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+</div>
+<!-- Links -->
+<div class="col-span-1 md:col-span-2 flex flex-wrap gap-md md:justify-end items-start pt-sm">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed opacity-90 hover:opacity-100 transition-opacity" href="#">Emergency Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed opacity-90 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed opacity-90 hover:opacity-100 transition-opacity" href="#">Donor Guidelines</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed opacity-90 hover:opacity-100 transition-opacity" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<style>
+        /* Custom scrollbar for the feed */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: var(--color-surface-variant, #e2e2e2);
+            border-radius: 10px;
+        }
+    </style>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Donor Registration - BloodLink</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dadada",
+                      "on-error": "#ffffff",
+                      "secondary": "#5d5f5f",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "tertiary-container": "#0770cc",
+                      "on-secondary-fixed-variant": "#454747",
+                      "primary": "#af101a",
+                      "secondary-container": "#dfe0e0",
+                      "outline": "#8f6f6c",
+                      "surface": "#f9f9f9",
+                      "inverse-on-surface": "#f1f1f1",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed-variant": "#930010",
+                      "surface-container-low": "#f3f3f3",
+                      "surface-bright": "#f9f9f9",
+                      "on-tertiary-fixed": "#001c3a",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#410003",
+                      "on-tertiary-container": "#f0f4ff",
+                      "primary-container": "#d32f2f",
+                      "surface-container-highest": "#e2e2e2",
+                      "tertiary": "#0058a2",
+                      "surface-container-high": "#e8e8e8",
+                      "on-surface-variant": "#5b403d",
+                      "primary-fixed": "#ffdad6",
+                      "on-background": "#1a1c1c",
+                      "outline-variant": "#e4beba",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "surface-container": "#eeeeee",
+                      "background": "#f9f9f9",
+                      "tertiary-fixed": "#d4e3ff",
+                      "tertiary-fixed-dim": "#a5c8ff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#616363",
+                      "on-tertiary-fixed-variant": "#004786",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-tint": "#ba1a20",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#ffb3ac",
+                      "inverse-surface": "#2f3131",
+                      "on-surface": "#1a1c1c",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#fff2f0",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "container-max": "1200px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "lg": "48px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Form inputs styling */
+        .form-input {
+            @apply w-full border border-[#E0E0E0] rounded bg-white text-on-surface font-body-md text-body-md px-sm py-sm focus:border-tertiary focus:ring-2 focus:ring-tertiary/20 outline-none transition-all;
+        }
+        .form-label {
+            @apply block text-on-surface-variant font-label-md text-label-md mb-xs;
+        }
+        .section-title {
+            @apply font-headline-md text-headline-md text-primary mb-md pb-xs border-b border-surface-variant;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface docked full-width top-0 shadow-[0_4px_12px_rgba(0,0,0,0.04)] z-50">
+<div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+<div class="flex items-center gap-sm cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-weight="fill">water_drop</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">BloodLink</span>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-secondary hover:text-primary transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">Home</a>
+<a class="text-secondary hover:text-primary transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">Find Donors</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-label-md text-label-md transition-all duration-200 ease-in-out" href="#">Register</a>
+<a class="text-secondary hover:text-primary transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">Emergency</a>
+<a class="text-secondary hover:text-primary transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">About</a>
+<a class="text-secondary hover:text-primary transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">Contact</a>
+</nav>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-full font-bold hover:bg-primary-container transition-colors shadow-sm">
+                Donate Now
+            </button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow py-lg px-gutter max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-lg relative">
+<!-- Registration Form Area (Bento-style Cards) -->
+<div class="lg:col-span-8 space-y-md">
+<div class="mb-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-sm">Become a Donor</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your registration can save up to three lives. Please provide your details below.</p>
+</div>
+<form class="space-y-md" id="registrationForm">
+<!-- Personal Information Card -->
+<div class="bg-white rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h2 class="section-title flex items-center gap-sm">
+<span class="material-symbols-outlined">person</span>
+                        Personal Information
+                    </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="md:col-span-2">
+<label class="form-label" for="fullName">Full Name *</label>
+<input class="form-input" id="fullName" placeholder="John Doe" required="" type="text"/>
+</div>
+<div>
+<label class="form-label" for="age">Age *</label>
+<input class="form-input" id="age" max="65" min="18" placeholder="e.g., 30" required="" type="number"/>
+</div>
+<div>
+<label class="form-label" for="gender">Gender</label>
+<select class="form-input" id="gender">
+<option disabled="" selected="" value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div>
+<label class="form-label" for="phone">Phone Number *</label>
+<input class="form-input" id="phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+<div>
+<label class="form-label" for="email">Email Address</label>
+<input class="form-input" id="email" placeholder="john@example.com" type="email"/>
+</div>
+<div class="md:col-span-2">
+<label class="form-label" for="city">City / Location *</label>
+<input class="form-input" id="city" placeholder="e.g., New York, NY" required="" type="text"/>
+</div>
+</div>
+</div>
+<!-- Donation Details Card -->
+<div class="bg-white rounded-xl p-md shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<h2 class="section-title flex items-center gap-sm">
+<span class="material-symbols-outlined">bloodtype</span>
+                        Donation Details
+                    </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="form-label" for="bloodGroup">Blood Group *</label>
+<select class="form-input border-primary focus:ring-primary/20" id="bloodGroup" required="">
+<option disabled="" selected="" value="">Select Blood Group</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+</div>
+<div>
+<label class="form-label" for="lastDonation">Last Donation Date</label>
+<input class="form-input text-secondary" id="lastDonation" type="date"/>
+</div>
+<div class="md:col-span-2 mt-sm p-sm bg-surface-container-low rounded border border-surface-variant flex items-center justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Emergency Availability</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Are you available for urgent calls?</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-secondary-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-md pt-sm">
+<button class="px-md py-sm rounded-full font-label-md text-label-md text-secondary hover:bg-surface-variant transition-colors border border-outline-variant" type="button">
+                        Cancel
+                    </button>
+<button class="px-xl py-sm rounded-full font-label-md text-label-md bg-primary text-on-primary hover:bg-primary-container transition-colors shadow-sm font-bold flex items-center gap-xs" type="submit">
+                        Complete Registration <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Success Message (Hidden by default) -->
+<div class="hidden bg-[#f0f9f0] border border-[#a3d9a5] rounded-xl p-lg text-center shadow-[0_4px_12px_rgba(0,0,0,0.04)]" id="successMessage">
+<div class="w-16 h-16 bg-[#e0f2e1] rounded-full flex items-center justify-center mx-auto mb-md">
+<span class="material-symbols-outlined text-[32px] text-[#2e7d32]" data-weight="fill">check_circle</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-[#1b5e20] mb-sm">Thank You!</h2>
+<p class="font-body-lg text-body-lg text-[#388e3c] max-w-[400px] mx-auto">Your registration has been successfully received. You are now part of our life-saving network.</p>
+</div>
+</div>
+<!-- Sidebar / Contextual Info -->
+<aside class="lg:col-span-4 space-y-md">
+<!-- Hero Image Asset -->
+<div class="rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)] h-64 relative group">
+<img alt="Donor Process" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A modern, brightly lit clinical setting. A reassuring, professional healthcare worker in crisp scrubs smiling warmly at a diverse, healthy blood donor resting comfortably. The room features clean white walls, advanced medical equipment softly blurred in the background, and vibrant red accents highlighting trust and medical urgency. High-key lighting, corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaIB6zH9WJV-dz12EMyl7zSa1hIl4xVKkeYF6VkkInFhqYaTS9VKxDicAcf3xFd7NG8aEoN6AK0VefMBBmOd14hL8d7BTeoulDH0i2kOJEg5NzngcZaqD-ppnIdRZh8gwYmzpRPfoSLGlbe68MFL3BJPZeSQKdQiuQzJm9PojSK9rjDVevyrosjEufJ-h_Tju03hpp6a2zbjGNaALnD8IMQ5wS2mY359VxNFq1w0h-p1EWpDKubrYZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-md left-md right-md">
+<span class="bg-primary/90 text-on-primary font-label-sm text-label-sm px-2 py-1 rounded backdrop-blur-sm mb-xs inline-block">Real Impact</span>
+<h3 class="font-headline-md text-headline-md text-white drop-shadow-md">Join the Community</h3>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-md border border-surface-variant">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Why Register?</h3>
+<ul class="space-y-sm">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-tertiary mt-xs">favorite</span>
+<div>
+<strong class="font-label-md text-label-md block text-on-surface">Save Lives</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A single donation can save up to 3 lives in critical condition.</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-tertiary mt-xs">notifications_active</span>
+<div>
+<strong class="font-label-md text-label-md block text-on-surface">Emergency Alerts</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Get notified immediately when your specific blood type is urgently needed nearby.</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-tertiary mt-xs">health_and_safety</span>
+<div>
+<strong class="font-label-md text-label-md block text-on-surface">Free Health Screen</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive a mini-physical including pulse, blood pressure, and hemoglobin checks.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Trust Badge -->
+<div class="flex items-center gap-sm bg-white p-sm rounded shadow-sm border border-[#E0E0E0]">
+<span class="material-symbols-outlined text-primary text-[32px]">shield</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your data is strictly confidential and protected by enterprise-grade medical security protocols.</p>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest w-full py-lg px-gutter mt-auto">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+<div>
+<span class="text-headline-md font-headline-md font-bold text-primary">BloodLink</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+</div>
+<div class="flex flex-col gap-sm md:col-span-2 md:items-end">
+<nav class="flex flex-wrap gap-md opacity-90 hover:opacity-100 transition-opacity">
+<a class="text-on-surface-variant hover:underline hover:text-primary font-body-sm text-body-sm" href="#">Emergency Support</a>
+<a class="text-on-surface-variant hover:underline hover:text-primary font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:underline hover:text-primary font-body-sm text-body-sm" href="#">Donor Guidelines</a>
+<a class="text-on-surface-variant hover:underline hover:text-primary font-body-sm text-body-sm" href="#">Contact Us</a>
+</nav>
+</div>
+</div>
+</footer>
+<script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate form submission
+            this.style.display = 'none';
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('hidden');
+            successMsg.classList.add('animate-[pulse_1s_ease-in-out]');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body></html>

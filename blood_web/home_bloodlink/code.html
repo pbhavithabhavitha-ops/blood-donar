@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloodLink - Find a Blood Donor. Save a Life.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "secondary": "#5d5f5f",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "tertiary-container": "#0770cc",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary": "#af101a",
+                        "secondary-container": "#dfe0e0",
+                        "outline": "#8f6f6c",
+                        "surface": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed-variant": "#930010",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-fixed": "#001c3a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#410003",
+                        "on-tertiary-container": "#f0f4ff",
+                        "primary-container": "#d32f2f",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#0058a2",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#5b403d",
+                        "primary-fixed": "#ffdad6",
+                        "on-background": "#1a1c1c",
+                        "outline-variant": "#e4beba",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9",
+                        "tertiary-fixed": "#d4e3ff",
+                        "tertiary-fixed-dim": "#a5c8ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#616363",
+                        "on-tertiary-fixed-variant": "#004786",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-tint": "#ba1a20",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#ffb3ac",
+                        "inverse-surface": "#2f3131",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fff2f0",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-container-high shadow-sm dark:shadow-none shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 w-full transition-all duration-200 ease-in-out">
+<div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">BloodLink</span>
+</div>
+<div class="hidden md:flex gap-md">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed border-b-2 border-primary font-bold pb-1 transition-all duration-200 ease-in-out" href="#">Home</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors transition-all duration-200 ease-in-out" href="#">Find Donors</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors transition-all duration-200 ease-in-out" href="#">Register</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors transition-all duration-200 ease-in-out" href="#">Emergency</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors transition-all duration-200 ease-in-out" href="#">About</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors transition-all duration-200 ease-in-out" href="#">Contact</a>
+</div>
+<div class="hidden md:block">
+<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Donate Now</button>
+</div>
+<!-- Mobile Menu Icon -->
+<div class="md:hidden">
+<button class="text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative bg-surface-container-lowest pt-lg pb-xl px-gutter md:px-lg overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 bg-cover bg-center opacity-10" data-alt="A modern, high-quality, professional healthcare setting. A brightly lit clinic with compassionate medical professionals assisting donors. Clean, airy atmosphere with soft natural light. The aesthetic is hopeful, authoritative yet approachable, using a corporate healthcare style with crisp whites and subtle primary red accents. Wide shot, shallow depth of field, optimistic mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYWQeGTH2eIkx7vBu7q1YEmynznCjvRd-JrI1JY75AKdG_lCHFIteJ2tEXaPgG9R-fQdpogxeo3LSZwE1hYaWkFIlxu82QsPbuJ87pMlms6Puu4utJzvqpBBb2c5YC1-d8qzvgmFij0Xf9Viz1BVp5xpG8SccSfyFxeM5x7gCc5F_t5fYUhFEXOJiF-MKyRGScPy2GdEvdBAl4VV6KViRhmqtGg-Ozei0hoFkqyx0_lXUACWHVaJd1')"></div>
+<div class="relative max-w-container-max mx-auto flex flex-col lg:flex-row items-center gap-xl z-10">
+<div class="flex-1 text-center lg:text-left space-y-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-error-container text-on-error-container rounded-full mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Urgent Need in Your Area</span>
+</div>
+<h1 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-background">
+                        Find a Blood Donor. <br/><span class="text-primary">Save a Life.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto lg:mx-0">
+                        Every two seconds, someone needs blood. Connect with voluntary donors in your city instantly and make a life-saving difference today.
+                    </p>
+<!-- Quick Search Box -->
+<div class="bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl p-md mt-lg max-w-2xl mx-auto lg:mx-0 border border-surface-variant">
+<form class="flex flex-col md:flex-row gap-sm items-end">
+<div class="w-full md:w-1/3 space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Blood Group</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">bloodtype</span>
+<select class="w-full pl-10 pr-4 py-2 bg-surface border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed-dim transition-all appearance-none">
+<option disabled="" selected="" value="">Select Group</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+</div>
+</div>
+<div class="w-full md:w-1/3 space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">location_on</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-surface-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed-dim transition-all" placeholder="City or ZIP" type="text"/>
+</div>
+</div>
+<div class="w-full md:w-1/3">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors h-[42px]" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+                                    Search Donors
+                                </button>
+</div>
+</form>
+</div>
+<!-- CTA Buttons -->
+<div class="flex flex-wrap justify-center lg:justify-start gap-sm mt-md pt-4">
+<button class="bg-surface border border-tertiary text-tertiary hover:bg-tertiary-fixed font-label-md text-label-md px-6 py-3 rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span> Register as Donor
+                        </button>
+<button class="bg-error text-on-error hover:bg-error-container hover:text-on-error-container font-label-md text-label-md px-6 py-3 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span> Emergency Request
+                        </button>
+</div>
+</div>
+<div class="flex-1 hidden lg:block relative">
+<div class="relative rounded-xl overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.12)]">
+<img class="w-full h-auto object-cover aspect-[4/3]" data-alt="A portrait of a healthy, smiling blood donor resting comfortably in a modern clinic chair. They are giving a thumbs-up. A nurse in crisp medical scrubs stands nearby checking a monitor. The lighting is bright, clean, and optimistic, emphasizing safety and care. High-end corporate healthcare aesthetic, warm tones mixed with clinical whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjCkksV2PmvFt6IvX8EQK1dltCrMGd6pSlkiHxZe-hWjzgLfl6P8CE9cPDdAAheQnVjKE5h4lwyTO_XcEeU4_n-O3CGne8znJWMvsSTbe4slCuBWticxPxtzQbvkR44bHVmK7SA-1yTrvnxkCotP7mKMLb8ANeCtuhwLemw-nA2q_JvVRlAO4ng9a8bxz0wsJ1Yg8Ck-qvFEQcASwj8UwnaUpP-1A1uxM9jRninOzEE8_Iw7BEx6dJ"/>
+<!-- Floating Badge -->
+<div class="absolute bottom-6 left-6 bg-surface/90 backdrop-blur-sm p-4 rounded-xl shadow-lg border border-surface-variant flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-headline-md font-bold">O+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Match Found</p>
+<p class="font-body-sm text-body-sm text-secondary">2.4 miles away</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="bg-surface-container py-lg border-y border-surface-variant">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-3 gap-lg text-center divide-y md:divide-y-0 md:divide-x divide-surface-variant">
+<div class="pt-4 md:pt-0">
+<p class="font-headline-xl text-headline-xl text-primary mb-2">10k+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Registered Donors</p>
+</div>
+<div class="pt-4 md:pt-0">
+<p class="font-headline-xl text-headline-xl text-tertiary mb-2">5k+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Lives Saved</p>
+</div>
+<div class="pt-4 md:pt-0">
+<p class="font-headline-xl text-headline-xl text-secondary mb-2">50+</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Cities Covered</p>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-xl bg-surface px-gutter">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">How It Works</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Connecting with a donor is simple, secure, and fast. Follow these three steps to find help or become a hero.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all">
+<span class="material-symbols-outlined text-[40px] text-tertiary">search</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">1. Search</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter the required blood group and your location to find nearby registered donors.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center group relative">
+<!-- Connector Line (Desktop) -->
+<div class="hidden md:block absolute top-10 -left-1/2 w-full h-[2px] bg-gradient-to-r from-transparent via-surface-variant to-transparent -z-10"></div>
+<div class="hidden md:block absolute top-10 left-1/2 w-full h-[2px] bg-gradient-to-r from-transparent via-surface-variant to-transparent -z-10"></div>
+<div class="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all">
+<span class="material-symbols-outlined text-[40px] text-tertiary">handshake</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">2. Connect</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Review donor profiles and securely contact them directly through our platform.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 shadow-[0_4px_12px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all bg-primary-fixed">
+<span class="material-symbols-outlined text-[40px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">3. Save</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Coordinate the donation at a verified clinic or hospital and help save a life.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-lg px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md opacity-90 hover:opacity-100 transition-opacity">
+<div class="flex flex-col gap-sm">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">BloodLink</span>
+<p class="font-body-sm text-body-sm text-primary dark:text-primary-fixed-dim">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed" href="#">Emergency Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed" href="#">Donor Guidelines</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-primary-fixed" href="#">Contact Us</a>
+</div>
+</footer>
+</body></html>

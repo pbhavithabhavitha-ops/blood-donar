@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BloodLink - Donor Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dadada",
+                      "on-error": "#ffffff",
+                      "secondary": "#5d5f5f",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "tertiary-container": "#0770cc",
+                      "on-secondary-fixed-variant": "#454747",
+                      "primary": "#af101a",
+                      "secondary-container": "#dfe0e0",
+                      "outline": "#8f6f6c",
+                      "surface": "#f9f9f9",
+                      "inverse-on-surface": "#f1f1f1",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed-variant": "#930010",
+                      "surface-container-low": "#f3f3f3",
+                      "surface-bright": "#f9f9f9",
+                      "on-tertiary-fixed": "#001c3a",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed": "#410003",
+                      "on-tertiary-container": "#f0f4ff",
+                      "primary-container": "#d32f2f",
+                      "surface-container-highest": "#e2e2e2",
+                      "tertiary": "#0058a2",
+                      "surface-container-high": "#e8e8e8",
+                      "on-surface-variant": "#5b403d",
+                      "primary-fixed": "#ffdad6",
+                      "on-background": "#1a1c1c",
+                      "outline-variant": "#e4beba",
+                      "primary-fixed-dim": "#ffb3ac",
+                      "surface-container": "#eeeeee",
+                      "background": "#f9f9f9",
+                      "tertiary-fixed": "#d4e3ff",
+                      "tertiary-fixed-dim": "#a5c8ff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#616363",
+                      "on-tertiary-fixed-variant": "#004786",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-tint": "#ba1a20",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#ffb3ac",
+                      "inverse-surface": "#2f3131",
+                      "on-surface": "#1a1c1c",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#fff2f0",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "container-max": "1200px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "lg": "48px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .active-nav-link {
+            border-bottom: 2px solid theme('colors.primary');
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 transition-all duration-200 ease-in-out">
+<div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+<div class="flex items-center gap-4">
+<a class="text-headline-md font-headline-md font-bold text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                    BloodLink
+                </a>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Home</a>
+<a class="text-primary font-bold active-nav-link transition-colors font-label-md text-label-md" href="#">Find Donors</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Register</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Emergency</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">About</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex bg-primary text-on-primary font-label-md text-label-md font-bold py-2 px-6 rounded-lg hover:bg-primary-container transition-colors">
+                    Donate Now
+                </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-gutter py-lg grid grid-cols-1 md:grid-cols-12 gap-md md:gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="md:col-span-3 space-y-md">
+<div class="bg-white rounded-xl p-md custom-shadow border border-surface-variant">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Filters</h2>
+<!-- Blood Group Filter -->
+<div class="mb-md">
+<h3 class="font-label-md text-label-md text-secondary mb-sm uppercase tracking-wider">Blood Group</h3>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">A+</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">A-</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">B+</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">B-</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">O+</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">O-</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">AB+</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-tertiary-container" type="checkbox"/>
+<span class="font-body-sm text-body-sm">AB-</span>
+</label>
+</div>
+</div>
+<!-- Location Filter -->
+<div class="mb-md">
+<h3 class="font-label-md text-label-md text-secondary mb-sm uppercase tracking-wider">Location</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">location_on</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-surface-variant rounded-lg font-body-sm text-body-sm focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none transition-shadow" placeholder="e.g. New York" type="text" value="New York"/>
+</div>
+</div>
+<!-- Distance Slider -->
+<div class="mb-md">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-label-md text-label-md text-secondary uppercase tracking-wider">Distance</h3>
+<span class="font-label-sm text-label-sm text-tertiary">25 miles</span>
+</div>
+<input class="w-full accent-primary" max="100" min="1" type="range" value="25"/>
+</div>
+<!-- Availability Toggle -->
+<div class="pt-sm border-t border-surface-variant">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface">Available Now</span>
+<div class="relative">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+<button class="w-full mt-md bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md py-2 rounded-lg hover:bg-surface-variant transition-colors">
+                    Reset Filters
+                </button>
+</div>
+</aside>
+<!-- Search Results Area -->
+<section class="md:col-span-9 space-y-md">
+<!-- Search Header & Sorting -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-sm rounded-xl border border-surface-variant">
+<div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Found 12 Donors</h1>
+<p class="font-body-sm text-body-sm text-secondary">in New York matching <span class="font-bold text-primary">A+</span></p>
+</div>
+<div class="flex items-center gap-2">
+<label class="font-label-sm text-label-sm text-secondary whitespace-nowrap" for="sort">Sort by:</label>
+<select class="bg-surface border border-surface-variant rounded-lg font-body-sm text-body-sm py-1.5 pl-3 pr-8 focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none" id="sort">
+<option>Nearest</option>
+<option>Recently Donated</option>
+<option>Highly Rated</option>
+</select>
+</div>
+</div>
+<!-- Donor Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<article class="bg-white rounded-xl p-md custom-shadow border border-surface-variant hover:border-outline-variant transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary-fixed to-transparent opacity-20 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container-high rounded-full overflow-hidden flex-shrink-0 border-2 border-white shadow-sm">
+<img alt="Donor avatar" class="w-full h-full object-cover" data-alt="A portrait photograph of a young man, professional yet approachable, warm natural lighting, simple grey background, corporate modern style, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp8KXmTmKhofDCglkiFLr_y3yvxKcqqLuEl5kQTiIlx_fnBKurA1e3pClR1fjC_sbL2vqg9rmoYD77C8iLB1mZ9A9MxvgPPVqMjhkXv3AJ8UP2Ry0suHrhK72QlfRoPGX36ysx1ZiLkOi3eYnU8i4-fwQF7N5SdlmBIVynnWQMM6X9T7meCUX0hgfGX_9wCRpmeuSPrVMTvGNTNwKzLSKJrhyvDRG6RhmlxnGsuY3bhhp4MH5-LHl4"/>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">John Doe</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-sm text-label-sm text-secondary">Available Now</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed-variant font-headline-md text-headline-md font-bold px-3 py-1 rounded-lg border border-outline-variant shadow-sm flex items-center justify-center">
+                            A+
+                        </div>
+</div>
+<div class="space-y-2 mb-6 flex-grow">
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">location_on</span>
+<span class="font-body-sm text-body-sm">Brooklyn, NY <span class="text-tertiary-fixed-dim mx-1">•</span> 2.5 miles</span>
+</div>
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">history</span>
+<span class="font-body-sm text-body-sm">Last donated 3 months ago</span>
+</div>
+</div>
+<button class="w-full mt-auto bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+                        Request Blood
+                    </button>
+</article>
+<!-- Card 2 -->
+<article class="bg-white rounded-xl p-md custom-shadow border border-surface-variant hover:border-outline-variant transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary-fixed to-transparent opacity-20 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container-high rounded-full overflow-hidden flex-shrink-0 border-2 border-white shadow-sm flex items-center justify-center text-secondary font-headline-md">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Sarah Smith</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="font-label-sm text-label-sm text-secondary">Available Now</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed-variant font-headline-md text-headline-md font-bold px-3 py-1 rounded-lg border border-outline-variant shadow-sm flex items-center justify-center">
+                            A+
+                        </div>
+</div>
+<div class="space-y-2 mb-6 flex-grow">
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">location_on</span>
+<span class="font-body-sm text-body-sm">Queens, NY <span class="text-tertiary-fixed-dim mx-1">•</span> 5.1 miles</span>
+</div>
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">history</span>
+<span class="font-body-sm text-body-sm">Last donated 6 months ago</span>
+</div>
+</div>
+<button class="w-full mt-auto bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+                        Request Blood
+                    </button>
+</article>
+<!-- Card 3 -->
+<article class="bg-white rounded-xl p-md custom-shadow border border-surface-variant hover:border-outline-variant transition-all hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] flex flex-col h-full group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary-fixed to-transparent opacity-20 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container-high rounded-full overflow-hidden flex-shrink-0 border-2 border-white shadow-sm">
+<img alt="Donor avatar" class="w-full h-full object-cover" data-alt="A portrait photograph of an older woman with glasses, kind expression, soft natural lighting, light grey background, medical trust theme, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2N86GNiaKQwCfIbeO_Yc_AUhH8iP25R_0yDlH85kWwOYCLLfJObyEZOq7Ss11pw_SirAWrWHTY_uzjGPP2qI5rJHWCQxhwBWqR2wpwEwKENHtE272wFlTIbWXxyhoaRmiJVsW_Bkn0wgqXkhT_OHTS1h2UQfn6GcPlN4oTqeB9-NkKYNhFzg_7pFn_6wcntUZZi7v6QWvhoyaHEOS5pJKPP5EYZmBfqIvl29N12ZIpVEfk8x6kIlB"/>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">Elena Rodriguez</h3>
+<div class="flex items-center gap-1 mt-0.5">
+<div class="w-2 h-2 rounded-full bg-gray-400"></div>
+<span class="font-label-sm text-label-sm text-secondary">Busy this week</span>
+</div>
+</div>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed-variant font-headline-md text-headline-md font-bold px-3 py-1 rounded-lg border border-outline-variant shadow-sm flex items-center justify-center">
+                            A+
+                        </div>
+</div>
+<div class="space-y-2 mb-6 flex-grow">
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">location_on</span>
+<span class="font-body-sm text-body-sm">Manhattan, NY <span class="text-tertiary-fixed-dim mx-1">•</span> 8.0 miles</span>
+</div>
+<div class="flex items-start gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px] mt-0.5 text-tertiary">history</span>
+<span class="font-body-sm text-body-sm">First time donor</span>
+</div>
+</div>
+<button class="w-full mt-auto bg-surface-container text-secondary font-label-md text-label-md py-2.5 rounded-lg border border-surface-variant hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                        Message Donor
+                    </button>
+</article>
+</div>
+<!-- Empty State Example (Hidden by default for visual balance, but present in DOM) -->
+<!--
+            <div class="flex flex-col items-center justify-center py-xl bg-surface-container-low rounded-xl border border-dashed border-outline-variant mt-lg">
+                <animated-svg src="{{DATA:ANIMATION:ANIMATION_1}}" class="w-48 h-48 mb-6"></animated-svg>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">No donors found</h3>
+                <p class="font-body-md text-body-md text-secondary text-center max-w-md mb-6">We couldn't find any donors matching your exact criteria in this area. Try adjusting your filters or post an emergency request to notify all nearby users.</p>
+                <button class="bg-error text-on-error font-label-md text-label-md py-3 px-8 rounded-lg shadow-sm hover:bg-on-error-container transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined">campaign</span>
+                    Post Emergency Request
+                </button>
+            </div>
+            -->
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-2 mt-lg pt-md border-t border-surface-variant">
+<button class="p-2 text-secondary hover:text-primary transition-colors disabled:opacity-50"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary font-label-md flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded-full text-secondary hover:bg-surface-container-high font-label-md flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded-full text-secondary hover:bg-surface-container-high font-label-md flex items-center justify-center transition-colors">3</button>
+<span class="text-secondary">...</span>
+<button class="p-2 text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest mt-auto">
+<div class="w-full py-lg px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Brand Column -->
+<div class="flex flex-col gap-4">
+<a class="text-headline-md font-headline-md font-bold text-primary flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                    BloodLink
+                </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Connecting life-saving blood donors with those in critical need. Fast, reliable, and secure.</p>
+</div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-2">Resources</h4>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline opacity-90 hover:opacity-100 transition-opacity" href="#">Emergency Support</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline opacity-90 hover:opacity-100 transition-opacity" href="#">Donor Guidelines</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline opacity-90 hover:opacity-100 transition-opacity" href="#">Contact Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline opacity-90 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+</div>
+<!-- Social/Contact -->
+<div class="flex flex-col gap-3">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-2">Connect</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span> support@bloodlink.medical
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">phone</span> 1-800-DONATE-NOW
+                </p>
+</div>
+</div>
+<div class="border-t border-surface-variant py-4 text-center">
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+</div>
+</footer>
+</body></html>

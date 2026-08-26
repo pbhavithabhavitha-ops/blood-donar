@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>BloodLink - Find a Blood Donor. Save a Life.</title>
+  <meta name="description" content="Connect with verified voluntary blood donors in your city instantly. Emergency blood matching made fast, reliable, and secure."/>
+  
+  <!-- Tailwind CSS & Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Custom Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#dadada",
+            "on-error": "#ffffff",
+            "secondary": "#5d5f5f",
+            "secondary-fixed-dim": "#c6c6c7",
+            "tertiary-container": "#0770cc",
+            "on-secondary-fixed-variant": "#454747",
+            "primary": "#af101a",
+            "secondary-container": "#dfe0e0",
+            "outline": "#8f6f6c",
+            "surface": "#f9f9f9",
+            "inverse-on-surface": "#f1f1f1",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-variant": "#e2e2e2",
+            "on-primary-fixed-variant": "#930010",
+            "surface-container-low": "#f3f3f3",
+            "surface-bright": "#f9f9f9",
+            "on-tertiary-fixed": "#001c3a",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#410003",
+            "on-tertiary-container": "#f0f4ff",
+            "primary-container": "#d32f2f",
+            "surface-container-highest": "#e2e2e2",
+            "tertiary": "#0058a2",
+            "surface-container-high": "#e8e8e8",
+            "on-surface-variant": "#5b403d",
+            "primary-fixed": "#ffdad6",
+            "on-background": "#1a1c1c",
+            "outline-variant": "#e4beba",
+            "primary-fixed-dim": "#ffb3ac",
+            "surface-container": "#eeeeee",
+            "background": "#f9f9f9",
+            "tertiary-fixed": "#d4e3ff",
+            "tertiary-fixed-dim": "#a5c8ff",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#616363",
+            "on-tertiary-fixed-variant": "#004786",
+            "secondary-fixed": "#e2e2e2",
+            "surface-tint": "#ba1a20",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#ffb3ac",
+            "inverse-surface": "#2f3131",
+            "on-surface": "#1a1c1c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#fff2f0",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xl": "80px",
+            "sm": "12px",
+            "base": "8px",
+            "container-max": "1200px",
+            "md": "24px",
+            "xs": "4px",
+            "lg": "48px",
+            "gutter": "24px",
+            "margin-mobile": "16px"
+          },
+          fontSize: {
+            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased">
+  
+  <!-- TopNavBar (Shared Component) -->
+  <header class="bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 w-full transition-all duration-200 ease-in-out border-b border-surface-variant/50">
+    <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+        <span class="material-symbols-outlined text-primary text-headline-md group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+        <span class="text-headline-md font-bold text-primary tracking-tight">BloodLink</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-md items-center">
+        <a class="text-primary font-bold active-nav-link text-label-md transition-all duration-200 ease-in-out" href="index.html">Home</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md transition-all duration-200 ease-in-out" href="find-donors.html">Find Donors</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md transition-all duration-200 ease-in-out" href="register-donor.html">Register</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md transition-all duration-200 ease-in-out" href="emergency-request.html">Emergency</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md transition-all duration-200 ease-in-out" href="about.html">About</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md transition-all duration-200 ease-in-out" href="contact.html">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <button data-action="donate-now" class="bg-primary hover:bg-primary-container text-on-primary font-semibold text-label-md px-5 py-2.5 rounded-lg shadow-sm hover:shadow transition-all duration-150 flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+          Donate Now
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <div class="md:hidden flex items-center">
+        <button data-toggle="mobile-menu" class="text-on-surface p-2 rounded-lg hover:bg-surface-container transition-colors" aria-label="Toggle Navigation Menu">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-out Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm">
+      <div class="bg-surface w-4/5 max-w-sm h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex justify-between items-center pb-4 border-b border-surface-variant mb-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+              <span class="text-headline-md font-bold text-primary">BloodLink</span>
+            </div>
+            <button id="close-drawer-btn" class="p-1 rounded-lg text-secondary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-4 font-semibold text-body-md">
+            <a class="text-primary py-2 border-l-4 border-primary pl-3 bg-primary-fixed/20 rounded-r" href="index.html">Home</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="find-donors.html">Find Donors</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="register-donor.html">Register as Donor</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="emergency-request.html">Emergency Request</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="about.html">About Us</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-surface-variant flex flex-col gap-3">
+          <button data-action="donate-now" class="w-full bg-primary hover:bg-primary-container text-on-primary font-bold py-3 rounded-lg text-center flex items-center justify-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            Donate Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative bg-surface-container-lowest pt-lg pb-xl px-gutter md:px-lg overflow-hidden border-b border-surface-variant">
+      
+      <!-- Background Texture & Ambient Gradient -->
+      <div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCYWQeGTH2eIkx7vBu7q1YEmynznCjvRd-JrI1JY75AKdG_lCHFIteJ2tEXaPgG9R-fQdpogxeo3LSZwE1hYaWkFIlxu82QsPbuJ87pMlms6Puu4utJzvqpBBb2c5YC1-d8qzvgmFij0Xf9Viz1BVp5xpG8SccSfyFxeM5x7gCc5F_t5fYUhFEXOJiF-MKyRGScPy2GdEvdBAl4VV6KViRhmqtGg-Ozei0hoFkqyx0_lXUACWHVaJd1')"></div>
+      
+      <div class="relative max-w-container-max mx-auto flex flex-col lg:flex-row items-center gap-xl z-10">
+        
+        <!-- Left Hero Content -->
+        <div class="flex-1 text-center lg:text-left space-y-md">
+          
+          <!-- Urgent Need Alert Chip -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-error-container text-on-error-container rounded-full mb-2 shadow-sm pulse-badge">
+            <span class="material-symbols-outlined text-sm text-error" style="font-variation-settings: 'FILL' 1;">emergency</span>
+            <span class="font-bold text-label-sm uppercase tracking-wide">Urgent Need in Your Area</span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="text-headline-lg-mobile md:text-headline-xl font-bold text-on-background leading-tight">
+            Find a Blood Donor. <br/><span class="text-primary">Save a Life.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Every two seconds, someone needs blood. Connect with voluntary donors in your city instantly and make a life-saving difference today.
+          </p>
+
+          <!-- Quick Search Box -->
+          <div class="bg-surface shadow-[0_8px_24px_rgba(0,0,0,0.08)] rounded-xl p-md mt-lg max-w-2xl mx-auto lg:mx-0 border border-surface-variant">
+            <form id="heroSearchForm" class="flex flex-col md:flex-row gap-sm items-end">
+              
+              <!-- Blood Group Dropdown -->
+              <div class="w-full md:w-1/3 space-y-1 text-left">
+                <label class="form-label text-label-sm text-on-surface-variant">Blood Group</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">bloodtype</span>
+                  <select id="heroBloodGroup" class="w-full pl-10 pr-4 py-2.5 bg-surface border border-surface-variant rounded-lg text-body-md text-on-surface focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed transition-all appearance-none cursor-pointer">
+                    <option value="" selected>Select Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Location Input -->
+              <div class="w-full md:w-1/3 space-y-1 text-left">
+                <label class="form-label text-label-sm text-on-surface-variant">Location</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">location_on</span>
+                  <input id="heroLocation" class="w-full pl-10 pr-4 py-2.5 bg-surface border border-surface-variant rounded-lg text-body-md text-on-surface focus:border-tertiary focus:ring-2 focus:ring-tertiary-fixed transition-all" placeholder="City or ZIP" type="text" value="New York"/>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="w-full md:w-1/3">
+                <button id="heroSearchBtn" class="w-full bg-primary hover:bg-primary-container text-on-primary font-bold text-label-md py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all h-[44px] cursor-pointer" type="submit">
+                  <span class="material-symbols-outlined text-[20px]">search</span>
+                  Search Donors
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-sm mt-md pt-4">
+            <a href="register-donor.html" class="bg-surface border border-tertiary text-tertiary hover:bg-tertiary-fixed font-bold text-label-md px-6 py-3 rounded-lg transition-colors flex items-center gap-2 shadow-sm hover:shadow">
+              <span class="material-symbols-outlined">person_add</span> Register as Donor
+            </a>
+            <a href="emergency-request.html" class="bg-error text-on-error hover:bg-error-container hover:text-on-error-container font-bold text-label-md px-6 py-3 rounded-lg transition-colors flex items-center gap-2 shadow-sm hover:shadow">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span> Emergency Request
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Image & Floating Badge -->
+        <div class="flex-1 hidden lg:block relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.12)] border border-white/60">
+            <img class="w-full h-auto object-cover aspect-[4/3]" alt="Healthy blood donor smiling in modern clinic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjCkksV2PmvFt6IvX8EQK1dltCrMGd6pSlkiHxZe-hWjzgLfl6P8CE9cPDdAAheQnVjKE5h4lwyTO_XcEeU4_n-O3CGne8znJWMvsSTbe4slCuBWticxPxtzQbvkR44bHVmK7SA-1yTrvnxkCotP7mKMLb8ANeCtuhwLemw-nA2q_JvVRlAO4ng9a8bxz0wsJ1Yg8Ck-qvFEQcASwj8UwnaUpP-1A1uxM9jRninOzEE8_Iw7BEx6dJ"/>
+            
+            <!-- Live Floating Match Badge -->
+            <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-xl border border-surface-variant flex items-center gap-3 animate-fadeIn">
+              <div id="hero-match-type" class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-headline-md shadow-inner transition-opacity duration-300">O+</div>
+              <div>
+                <p class="font-bold text-label-md text-on-surface flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+                  Match Found
+                </p>
+                <p id="hero-match-distance" class="text-body-sm text-secondary transition-opacity duration-300">2.4 miles away</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats-section" class="bg-surface-container py-lg border-b border-surface-variant">
+      <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-3 gap-lg text-center divide-y md:divide-y-0 md:divide-x divide-surface-variant">
+        <div class="pt-4 md:pt-0">
+          <p id="stat-donors" class="text-headline-xl font-bold text-primary mb-2">10k+</p>
+          <p class="text-body-lg text-on-surface-variant font-medium">Registered Donors</p>
+        </div>
+        <div class="pt-4 md:pt-0">
+          <p id="stat-saved" class="text-headline-xl font-bold text-tertiary mb-2">5k+</p>
+          <p class="text-body-lg text-on-surface-variant font-medium">Lives Saved</p>
+        </div>
+        <div class="pt-4 md:pt-0">
+          <p id="stat-cities" class="text-headline-xl font-bold text-secondary mb-2">50+</p>
+          <p class="text-body-lg text-on-surface-variant font-medium">Cities Covered</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="py-xl bg-surface px-gutter border-b border-surface-variant">
+      <div class="max-w-container-max mx-auto">
+        <div class="text-center mb-xl">
+          <h2 class="text-headline-lg font-bold text-on-background mb-4">How It Works</h2>
+          <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+            Connecting with a donor is simple, secure, and fast. Follow these three steps to find help or become a hero.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
+          
+          <!-- Step 1 -->
+          <div class="flex flex-col items-center text-center group">
+            <div class="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 shadow-surface-1 group-hover:shadow-surface-2 group-hover:scale-105 transition-all">
+              <span class="material-symbols-outlined text-[40px] text-tertiary">search</span>
+            </div>
+            <h3 class="text-headline-md font-semibold text-on-surface mb-2">1. Search</h3>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">Enter the required blood group and your location to find nearby registered donors.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col items-center text-center group relative">
+            <div class="hidden md:block absolute top-10 -left-1/2 w-full h-[2px] bg-gradient-to-r from-transparent via-surface-variant to-transparent -z-10"></div>
+            <div class="hidden md:block absolute top-10 left-1/2 w-full h-[2px] bg-gradient-to-r from-transparent via-surface-variant to-transparent -z-10"></div>
+            <div class="w-20 h-20 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6 shadow-surface-1 group-hover:shadow-surface-2 group-hover:scale-105 transition-all">
+              <span class="material-symbols-outlined text-[40px] text-tertiary">handshake</span>
+            </div>
+            <h3 class="text-headline-md font-semibold text-on-surface mb-2">2. Connect</h3>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">Review donor profiles and securely contact them directly through our platform.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col items-center text-center group">
+            <div class="w-20 h-20 bg-primary-fixed rounded-2xl flex items-center justify-center mb-6 shadow-surface-1 group-hover:shadow-surface-2 group-hover:scale-105 transition-all">
+              <span class="material-symbols-outlined text-[40px] text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            </div>
+            <h3 class="text-headline-md font-semibold text-on-surface mb-2">3. Save</h3>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">Coordinate the donation at a verified clinic or hospital and help save a life.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Blood Compatibility Quick Explorer Section -->
+    <section class="py-xl bg-white px-gutter">
+      <div class="max-w-container-max mx-auto">
+        <div class="bg-surface rounded-2xl p-md md:p-lg border border-surface-variant shadow-surface-1">
+          <div class="flex flex-col lg:flex-row gap-lg items-center justify-between">
+            <div class="flex-1 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed font-bold text-label-sm rounded-full">
+                <span class="material-symbols-outlined text-sm">science</span> Medical Knowledge
+              </div>
+              <h2 class="text-headline-md md:text-headline-lg font-bold text-on-background">Blood Compatibility Quick Guide</h2>
+              <p class="text-body-md text-on-surface-variant">Select your blood type to instantly see who you can safely donate to and receive blood from.</p>
+              
+              <!-- Blood Type Pills Selector -->
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-primary text-on-primary shadow-sm transition-all" data-type="O+">O+</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="O-">O- (Universal)</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="A+">A+</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="A-">A-</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="B+">B+</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="B-">B-</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="AB+">AB+</button>
+                <button class="compat-tab-btn px-3.5 py-1.5 rounded-lg font-bold text-sm bg-surface-container text-on-surface hover:bg-surface-variant transition-all" data-type="AB-">AB-</button>
+              </div>
+            </div>
+
+            <!-- Compatibility Output Box -->
+            <div class="w-full lg:w-1/2 bg-white rounded-xl p-md border border-surface-variant shadow-sm space-y-4">
+              <div>
+                <div class="text-label-sm uppercase tracking-wider text-secondary font-bold mb-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-primary text-[18px]">volunteer_activism</span> Can Give Blood To:
+                </div>
+                <div id="home-compat-give" class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-red-50 text-primary border border-red-200 rounded-lg font-bold text-sm shadow-sm">O+</span>
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-red-50 text-primary border border-red-200 rounded-lg font-bold text-sm shadow-sm">A+</span>
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-red-50 text-primary border border-red-200 rounded-lg font-bold text-sm shadow-sm">B+</span>
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-red-50 text-primary border border-red-200 rounded-lg font-bold text-sm shadow-sm">AB+</span>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-surface-variant">
+                <div class="text-label-sm uppercase tracking-wider text-secondary font-bold mb-2 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">healing</span> Can Receive Blood From:
+                </div>
+                <div id="home-compat-receive" class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-blue-50 text-tertiary border border-blue-200 rounded-lg font-bold text-sm shadow-sm">O+</span>
+                  <span class="inline-flex items-center justify-center px-3 py-1 bg-blue-50 text-tertiary border border-blue-200 rounded-lg font-bold text-sm shadow-sm">O-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Callout Section -->
+    <section class="py-lg bg-error text-on-error px-gutter">
+      <div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <span class="material-symbols-outlined text-[44px] hidden sm:block urgent-pulse" style="font-variation-settings: 'FILL' 1;">crisis_alert</span>
+          <div>
+            <h3 class="text-headline-md font-bold">Have an immediate medical emergency?</h3>
+            <p class="text-body-md text-red-100">Broadcast your request to all nearby verified donors within seconds.</p>
+          </div>
+        </div>
+        <a href="emergency-request.html" class="bg-white text-error hover:bg-error-container hover:text-on-error-container font-bold px-6 py-3 rounded-lg shadow-lg transition-all flex items-center gap-2 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">campaign</span>
+          Post Emergency Request
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Shared Component) -->
+  <footer class="bg-surface-container-highest w-full py-lg px-gutter border-t border-surface-variant">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+      <div class="flex flex-col gap-sm">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+          <span class="text-headline-md font-bold text-primary">BloodLink</span>
+        </div>
+        <p class="text-body-sm text-secondary leading-relaxed">
+          Connecting life-saving blood donors with those in critical need. Fast, reliable, and secure emergency platform.
+        </p>
+        <p class="text-body-sm text-on-surface-variant mt-2 font-medium">© 2024 BloodLink Medical. All rights reserved.</p>
+      </div>
+      <div class="flex flex-col gap-2 md:pl-8">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Platform</h4>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="find-donors.html">Find Donors</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="register-donor.html">Register as Donor</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="emergency-request.html">Emergency Request</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="about.html">About BloodLink</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Help & Safety</h4>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="emergency-request.html">Emergency Support 24/7</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="about.html#guidelines">Donor Guidelines</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline transition-colors" href="contact.html">Contact Us</a>
+        <p class="text-body-sm text-secondary flex items-center gap-1.5 mt-2">
+          <span class="material-symbols-outlined text-sm text-primary">phone</span> 1-800-DONATE-NOW
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Donate Now -->
+  <div id="donateModal" class="modal-backdrop">
+    <div class="modal-box p-md md:p-lg space-y-md">
+      <div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+        <h3 class="text-headline-md font-bold text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+          Donate Blood & Save Lives
+        </h3>
+        <button class="text-secondary hover:text-on-surface p-1 rounded-lg" data-close-modal>
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+      <p class="text-body-md text-on-surface-variant">
+        Ready to make a life-changing contribution? You can register directly as an on-call voluntary donor, or schedule an appointment at a partner donation clinic.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+        <a href="register-donor.html" class="p-md bg-surface-container-low hover:bg-surface-variant rounded-xl border border-surface-variant flex flex-col items-center text-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-primary text-[32px]">person_add</span>
+          <span class="font-bold text-label-md text-on-surface">Become a Donor</span>
+          <span class="text-body-sm text-secondary">Join our volunteer network and receive alerts when needed.</span>
+        </a>
+        <a href="emergency-request.html" class="p-md bg-surface-container-low hover:bg-surface-variant rounded-xl border border-surface-variant flex flex-col items-center text-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-error text-[32px]" style="font-variation-settings: 'FILL' 1;">crisis_alert</span>
+          <span class="font-bold text-label-md text-on-surface">Emergency Transfusion</span>
+          <span class="text-body-sm text-secondary">Respond directly to active urgent patient requests.</span>
+        </a>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button class="px-5 py-2 bg-surface-container text-secondary rounded-lg font-bold hover:bg-surface-variant transition-colors" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

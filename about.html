@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>About BloodLink - Mission & Safety Standards</title>
+  <meta name="description" content="Learn about BloodLink's mission to eliminate blood shortages through verified donor networks and emergency dispatch technologies."/>
+
+  <!-- Tailwind CSS & Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Custom Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#dadada",
+            "on-error": "#ffffff",
+            "secondary": "#5d5f5f",
+            "secondary-fixed-dim": "#c6c6c7",
+            "tertiary-container": "#0770cc",
+            "on-secondary-fixed-variant": "#454747",
+            "primary": "#af101a",
+            "secondary-container": "#dfe0e0",
+            "outline": "#8f6f6c",
+            "surface": "#f9f9f9",
+            "inverse-on-surface": "#f1f1f1",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-variant": "#e2e2e2",
+            "on-primary-fixed-variant": "#930010",
+            "surface-container-low": "#f3f3f3",
+            "surface-bright": "#f9f9f9",
+            "on-tertiary-fixed": "#001c3a",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#410003",
+            "on-tertiary-container": "#f0f4ff",
+            "primary-container": "#d32f2f",
+            "surface-container-highest": "#e2e2e2",
+            "tertiary": "#0058a2",
+            "surface-container-high": "#e8e8e8",
+            "on-surface-variant": "#5b403d",
+            "primary-fixed": "#ffdad6",
+            "on-background": "#1a1c1c",
+            "outline-variant": "#e4beba",
+            "primary-fixed-dim": "#ffb3ac",
+            "surface-container": "#eeeeee",
+            "background": "#f9f9f9",
+            "tertiary-fixed": "#d4e3ff",
+            "tertiary-fixed-dim": "#a5c8ff",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#616363",
+            "on-tertiary-fixed-variant": "#004786",
+            "secondary-fixed": "#e2e2e2",
+            "surface-tint": "#ba1a20",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#ffb3ac",
+            "inverse-surface": "#2f3131",
+            "on-surface": "#1a1c1c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#fff2f0",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xl": "80px",
+            "sm": "12px",
+            "base": "8px",
+            "container-max": "1200px",
+            "md": "24px",
+            "xs": "4px",
+            "lg": "48px",
+            "gutter": "24px",
+            "margin-mobile": "16px"
+          },
+          fontSize: {
+            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+  
+  <!-- TopNavBar -->
+  <header class="bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 transition-all duration-200 ease-in-out border-b border-surface-variant/50">
+    <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+      <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+        <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+        <span class="text-headline-md font-bold text-primary">BloodLink</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-md items-center font-semibold text-label-md">
+        <a class="text-secondary hover:text-primary transition-colors" href="index.html">Home</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="find-donors.html">Find Donors</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="register-donor.html">Register</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="emergency-request.html">Emergency</a>
+        <a class="text-primary font-bold active-nav-link" href="about.html">About</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button data-action="donate-now" class="bg-primary hover:bg-primary-container text-on-primary font-bold text-label-md px-5 py-2.5 rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+          Donate Now
+        </button>
+      </div>
+
+      <div class="md:hidden flex items-center">
+        <button data-toggle="mobile-menu" class="text-on-surface p-2 rounded-lg hover:bg-surface-container" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm">
+      <div class="bg-surface w-4/5 max-w-sm h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex justify-between items-center pb-4 border-b border-surface-variant mb-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+              <span class="text-headline-md font-bold text-primary">BloodLink</span>
+            </div>
+            <button id="close-drawer-btn" class="p-1 rounded-lg text-secondary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-4 font-semibold text-body-md">
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="index.html">Home</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="find-donors.html">Find Donors</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="register-donor.html">Register as Donor</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="emergency-request.html">Emergency Request</a>
+            <a class="text-primary py-2 border-l-4 border-primary pl-3 bg-primary-fixed/20 rounded-r" href="about.html">About Us</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-surface-variant">
+          <button data-action="donate-now" class="w-full bg-primary hover:bg-primary-container text-on-primary font-bold py-3 rounded-lg text-center flex items-center justify-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            Donate Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- Hero Banner -->
+    <section class="bg-surface-container-lowest py-xl px-gutter border-b border-surface-variant">
+      <div class="max-w-container-max mx-auto text-center space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-label-sm font-bold shadow-sm">
+          <span class="material-symbols-outlined text-sm">health_and_safety</span> Saving Lives Through Connected Care
+        </div>
+        <h1 class="text-headline-lg-mobile md:text-headline-xl font-bold text-on-background">About BloodLink</h1>
+        <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+          We bridge the critical gap between emergency blood needs and generous donors in real time, transforming healthcare responsiveness through compassionate technology.
+        </p>
+      </div>
+    </section>
+
+    <!-- Core Pillars Grid -->
+    <section class="py-xl px-gutter max-w-container-max mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+        
+        <div class="bg-white rounded-2xl p-lg shadow-surface-1 border border-surface-variant space-y-3">
+          <div class="w-14 h-14 rounded-xl bg-red-100 flex items-center justify-center text-primary mb-4">
+            <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">speed</span>
+          </div>
+          <h3 class="text-headline-md font-bold text-on-surface">Immediate Dispatch</h3>
+          <p class="text-body-md text-on-surface-variant leading-relaxed">
+            In trauma emergencies, every minute counts. Our automated notification system alerts nearby matching donors within 30 seconds of medical verification.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-lg shadow-surface-1 border border-surface-variant space-y-3">
+          <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center text-tertiary mb-4">
+            <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+          </div>
+          <h3 class="text-headline-md font-bold text-on-surface">Verified Clinical Safety</h3>
+          <p class="text-body-md text-on-surface-variant leading-relaxed">
+            All requests are vetted through accredited hospitals and blood banks to ensure genuine patient care and zero counterfeit requests.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-lg shadow-surface-1 border border-surface-variant space-y-3">
+          <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center text-green-700 mb-4">
+            <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+          </div>
+          <h3 class="text-headline-md font-bold text-on-surface">Privacy First</h3>
+          <p class="text-body-md text-on-surface-variant leading-relaxed">
+            Your personal contact information and medical records are encrypted with medical-grade data standards, ensuring total privacy.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Donor Guidelines Section -->
+    <section id="guidelines" class="py-xl bg-surface-container-low px-gutter border-y border-surface-variant">
+      <div class="max-w-container-max mx-auto space-y-lg">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-headline-lg font-bold text-on-background">Donor Eligibility Guidelines</h2>
+          <p class="text-body-lg text-on-surface-variant">Check whether you are eligible to donate whole blood today.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          
+          <div class="bg-white rounded-2xl p-md md:p-lg border border-surface-variant shadow-sm space-y-4">
+            <h3 class="text-headline-md font-bold text-green-800 flex items-center gap-2">
+              <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              You CAN Donate If:
+            </h3>
+            <ul class="space-y-3 text-body-md text-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-green-600 text-sm mt-1">done</span>
+                <span>You are between <strong>18 and 65 years old</strong> (17 with parental consent in certain states).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-green-600 text-sm mt-1">done</span>
+                <span>You weigh at least <strong>110 lbs (50 kg)</strong> and feel in good general health.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-green-600 text-sm mt-1">done</span>
+                <span>It has been at least <strong>56 days (8 weeks)</strong> since your last whole blood donation.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-green-600 text-sm mt-1">done</span>
+                <span>Your hemoglobin level meets standard minimums (tested free of charge on site).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-md md:p-lg border border-surface-variant shadow-sm space-y-4">
+            <h3 class="text-headline-md font-bold text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cancel</span>
+              Temporary Deferrals (Wait to Donate):
+            </h3>
+            <ul class="space-y-3 text-body-md text-on-surface-variant">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary text-sm mt-1">close</span>
+                <span>Active cold, flu, fever, or infectious symptoms on donation day.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary text-sm mt-1">close</span>
+                <span>Recent tattoos or piercings within the last 3 months (unless done at a state-regulated facility).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary text-sm mt-1">close</span>
+                <span>Major surgery or dental procedures in the past 2 weeks.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-primary text-sm mt-1">close</span>
+                <span>Currently pregnant or gave birth within the past 6 weeks.</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-highest w-full py-lg px-gutter border-t border-surface-variant">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+      <div class="flex flex-col gap-sm">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+          <span class="text-headline-md font-bold text-primary">BloodLink</span>
+        </a>
+        <p class="text-body-sm text-secondary">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+      </div>
+      <div class="flex flex-col gap-2 md:pl-8">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Explore</h4>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="find-donors.html">Find Donors</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="register-donor.html">Register as Donor</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="emergency-request.html">Emergency Request</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Contact</h4>
+        <p class="text-body-sm text-secondary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">phone</span> 1-800-DONATE-NOW
+        </p>
+        <p class="text-body-sm text-secondary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">mail</span> contact@bloodlink.medical
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

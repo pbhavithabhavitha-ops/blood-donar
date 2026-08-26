@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>BloodLink - Donor Search</title>
+  <meta name="description" content="Search and find compatible blood donors nearby in real time. Filter by blood group, location, distance, and availability."/>
+
+  <!-- Tailwind CSS & Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Custom Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#dadada",
+            "on-error": "#ffffff",
+            "secondary": "#5d5f5f",
+            "secondary-fixed-dim": "#c6c6c7",
+            "tertiary-container": "#0770cc",
+            "on-secondary-fixed-variant": "#454747",
+            "primary": "#af101a",
+            "secondary-container": "#dfe0e0",
+            "outline": "#8f6f6c",
+            "surface": "#f9f9f9",
+            "inverse-on-surface": "#f1f1f1",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-variant": "#e2e2e2",
+            "on-primary-fixed-variant": "#930010",
+            "surface-container-low": "#f3f3f3",
+            "surface-bright": "#f9f9f9",
+            "on-tertiary-fixed": "#001c3a",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#410003",
+            "on-tertiary-container": "#f0f4ff",
+            "primary-container": "#d32f2f",
+            "surface-container-highest": "#e2e2e2",
+            "tertiary": "#0058a2",
+            "surface-container-high": "#e8e8e8",
+            "on-surface-variant": "#5b403d",
+            "primary-fixed": "#ffdad6",
+            "on-background": "#1a1c1c",
+            "outline-variant": "#e4beba",
+            "primary-fixed-dim": "#ffb3ac",
+            "surface-container": "#eeeeee",
+            "background": "#f9f9f9",
+            "tertiary-fixed": "#d4e3ff",
+            "tertiary-fixed-dim": "#a5c8ff",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#616363",
+            "on-tertiary-fixed-variant": "#004786",
+            "secondary-fixed": "#e2e2e2",
+            "surface-tint": "#ba1a20",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#ffb3ac",
+            "inverse-surface": "#2f3131",
+            "on-surface": "#1a1c1c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#fff2f0",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xl": "80px",
+            "sm": "12px",
+            "base": "8px",
+            "container-max": "1200px",
+            "md": "24px",
+            "xs": "4px",
+            "lg": "48px",
+            "gutter": "24px",
+            "margin-mobile": "16px"
+          },
+          fontSize: {
+            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased">
+  
+  <!-- TopNavBar -->
+  <header class="bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 transition-all duration-200 ease-in-out border-b border-surface-variant/50">
+    <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+      <div class="flex items-center gap-4">
+        <a class="text-headline-md font-bold text-primary flex items-center gap-2" href="index.html">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+          BloodLink
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="text-secondary hover:text-primary transition-colors text-label-md" href="index.html">Home</a>
+        <a class="text-primary font-bold active-nav-link transition-colors text-label-md" href="find-donors.html">Find Donors</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md" href="register-donor.html">Register</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md" href="emergency-request.html">Emergency</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md" href="about.html">About</a>
+        <a class="text-secondary hover:text-primary transition-colors text-label-md" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button data-action="donate-now" class="hidden md:flex bg-primary text-on-primary font-bold py-2 px-6 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+          Donate Now
+        </button>
+        <button data-toggle="mobile-menu" class="md:hidden text-on-surface p-2 rounded-lg hover:bg-surface-container" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm">
+      <div class="bg-surface w-4/5 max-w-sm h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex justify-between items-center pb-4 border-b border-surface-variant mb-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+              <span class="text-headline-md font-bold text-primary">BloodLink</span>
+            </div>
+            <button id="close-drawer-btn" class="p-1 rounded-lg text-secondary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-4 font-semibold text-body-md">
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="index.html">Home</a>
+            <a class="text-primary py-2 border-l-4 border-primary pl-3 bg-primary-fixed/20 rounded-r" href="find-donors.html">Find Donors</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="register-donor.html">Register as Donor</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="emergency-request.html">Emergency Request</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="about.html">About Us</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-surface-variant">
+          <button data-action="donate-now" class="w-full bg-primary hover:bg-primary-container text-on-primary font-bold py-3 rounded-lg text-center flex items-center justify-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            Donate Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Canvas -->
+  <main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-gutter py-lg grid grid-cols-1 md:grid-cols-12 gap-md md:gap-gutter">
+    
+    <!-- Sidebar Filters (Col 3) -->
+    <aside class="md:col-span-3 space-y-md">
+      <div class="bg-white rounded-xl p-md shadow-surface-1 border border-surface-variant sticky top-24">
+        <h2 class="text-headline-md font-semibold text-on-surface mb-md">Filters</h2>
+        
+        <!-- Blood Group Filter -->
+        <div class="mb-md">
+          <h3 class="text-label-md text-secondary mb-sm uppercase tracking-wider font-semibold">Blood Group</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="A+" checked class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">A+</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="A-" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">A-</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="B+" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">B+</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="B-" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">B-</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="O+" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">O+</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="O-" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">O-</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="AB+" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">AB+</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input name="bloodGroupFilter" value="AB-" class="rounded border-outline text-primary focus:ring-tertiary-container cursor-pointer" type="checkbox"/>
+              <span class="text-body-sm font-medium">AB-</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Location Filter -->
+        <div class="mb-md">
+          <h3 class="text-label-md text-secondary mb-sm uppercase tracking-wider font-semibold">Location</h3>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm">location_on</span>
+            <input id="locationFilter" class="w-full pl-10 pr-3 py-2 bg-surface-container-low border border-surface-variant rounded-lg text-body-sm focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none transition-shadow" placeholder="e.g. New York, Brooklyn" type="text" value="New York"/>
+          </div>
+        </div>
+
+        <!-- Distance Slider -->
+        <div class="mb-md">
+          <div class="flex justify-between items-center mb-sm">
+            <h3 class="text-label-md text-secondary uppercase tracking-wider font-semibold">Distance</h3>
+            <span id="distanceValue" class="text-label-sm font-bold text-tertiary">25 miles</span>
+          </div>
+          <input id="distanceSlider" class="w-full accent-primary cursor-pointer" max="100" min="1" type="range" value="25"/>
+        </div>
+
+        <!-- Availability Toggle -->
+        <div class="pt-sm border-t border-surface-variant">
+          <label class="flex items-center justify-between cursor-pointer select-none">
+            <span class="text-label-md text-on-surface font-medium">Available Now</span>
+            <div class="relative">
+              <input id="availableNowToggle" checked class="sr-only peer" type="checkbox"/>
+              <div class="w-11 h-6 bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="resetFiltersBtn" class="w-full mt-md bg-secondary-container text-on-secondary-fixed-variant text-label-md font-semibold py-2 rounded-lg hover:bg-surface-variant transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+          Reset Filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- Search Results Area (Col 9) -->
+    <section class="md:col-span-9 space-y-md">
+      
+      <!-- Search Header & Sorting -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-sm rounded-xl border border-surface-variant shadow-sm">
+        <div>
+          <h1 id="resultsHeadline" class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">Found 12 Donors</h1>
+          <p id="resultsSubtext" class="text-body-sm text-secondary">in New York matching <span class="font-bold text-primary">A+</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-label-sm text-secondary whitespace-nowrap font-medium" for="sort">Sort by:</label>
+          <select id="sort" class="bg-surface border border-surface-variant rounded-lg text-body-sm py-1.5 pl-3 pr-8 focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none cursor-pointer">
+            <option value="Nearest">Nearest</option>
+            <option value="Recently Donated">Recently Donated</option>
+            <option value="Highly Rated">Highly Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Donor Cards Grid -->
+      <div id="donorGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <!-- Injected via js/find-donors.js -->
+      </div>
+
+      <!-- Empty State View -->
+      <div id="emptyStateContainer" class="hidden flex flex-col items-center justify-center py-xl px-gutter bg-surface-container-low rounded-xl border border-dashed border-outline-variant text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center text-primary mb-2">
+          <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">person_search</span>
+        </div>
+        <h3 class="text-headline-md font-bold text-on-surface">No Donors Found</h3>
+        <p class="text-body-md text-secondary max-w-md">
+          We couldn't find any active donors matching your exact filters in this radius. Try widening your distance or broadcast an emergency request.
+        </p>
+        <div class="flex flex-wrap gap-3 justify-center pt-2">
+          <button onclick="document.getElementById('resetFiltersBtn').click()" class="bg-surface-container text-secondary font-bold text-label-md px-5 py-2.5 rounded-lg border border-surface-variant hover:bg-surface-variant transition-colors">
+            Reset Filters
+          </button>
+          <a href="emergency-request.html" class="bg-error text-on-error font-bold text-label-md px-6 py-2.5 rounded-lg shadow-sm hover:bg-on-error-container transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">campaign</span>
+            Post Emergency Request
+          </a>
+        </div>
+      </div>
+
+      <!-- Pagination Container -->
+      <div id="paginationContainer" class="flex justify-center items-center gap-2 mt-lg pt-md border-t border-surface-variant">
+        <!-- Rendered via find-donors.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-highest mt-auto border-t border-surface-variant">
+    <div class="w-full py-lg px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+      <!-- Brand Column -->
+      <div class="flex flex-col gap-3">
+        <a class="text-headline-md font-bold text-primary flex items-center gap-2" href="index.html">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+          BloodLink
+        </a>
+        <p class="text-body-sm text-on-surface-variant max-w-xs leading-relaxed">Connecting life-saving blood donors with those in critical need. Fast, reliable, and secure.</p>
+      </div>
+      <!-- Quick Links -->
+      <div class="flex flex-col gap-2">
+        <h4 class="text-label-md text-on-surface uppercase tracking-wider font-bold mb-1">Resources</h4>
+        <a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="emergency-request.html">Emergency Support</a>
+        <a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="about.html">Donor Guidelines</a>
+        <a class="text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="contact.html">Contact Us</a>
+      </div>
+      <!-- Social / Helpline -->
+      <div class="flex flex-col gap-2">
+        <h4 class="text-label-md text-on-surface uppercase tracking-wider font-bold mb-1">Connect</h4>
+        <p class="text-body-sm text-on-surface-variant flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">mail</span> support@bloodlink.medical
+        </p>
+        <p class="text-body-sm text-on-surface-variant flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">phone</span> 1-800-DONATE-NOW
+        </p>
+      </div>
+    </div>
+    <div class="border-t border-surface-variant py-4 text-center">
+      <p class="text-body-sm text-secondary-fixed-dim">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Request Blood -->
+  <div id="requestBloodModal" class="modal-backdrop">
+    <div class="modal-box p-md md:p-lg space-y-md">
+      <div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+          <div>
+            <h3 class="text-headline-md font-bold text-on-surface">Request Blood Donation</h3>
+            <p class="text-body-sm text-secondary">Send a direct verified donation alert to <strong id="reqModalDonorName" class="text-primary">Donor</strong> (<span id="reqModalDonorGroup" class="font-bold">A+</span>)</p>
+          </div>
+        </div>
+        <button class="text-secondary hover:text-on-surface p-1 rounded-lg" data-close-modal>
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-3 bg-surface-container-low rounded-lg border border-surface-variant text-body-sm text-on-surface-variant flex items-center gap-2">
+        <span class="material-symbols-outlined text-tertiary">location_on</span>
+        <span id="reqModalDonorDist">Brooklyn, NY (2.5 miles away)</span>
+      </div>
+
+      <form id="requestBloodForm" class="space-y-sm">
+        <div class="space-y-1">
+          <label class="form-label" for="reqHospital">Hospital / Clinic Name *</label>
+          <input id="reqHospital" class="form-input" placeholder="e.g. City General Hospital" required type="text" value="City General Hospital - Main Trauma Wing"/>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="space-y-1">
+            <label class="form-label" for="reqUnits">Units Needed *</label>
+            <input id="reqUnits" class="form-input" max="10" min="1" required type="number" value="1"/>
+          </div>
+          <div class="space-y-1">
+            <label class="form-label" for="reqUrgencySelect">Urgency</label>
+            <select id="reqUrgencySelect" class="form-input">
+              <option value="high">Urgent (Immediate)</option>
+              <option value="medium">Within 24 Hours</option>
+              <option value="scheduled">Scheduled Surgery</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="form-label" for="reqNotes">Patient Notes / Contact Info</label>
+          <textarea id="reqNotes" class="form-input" rows="3" placeholder="Add hospital ward or contact phone number for the attending physician"></textarea>
+        </div>
+        <div class="flex justify-end gap-sm pt-2">
+          <button class="px-4 py-2 bg-surface-container text-secondary rounded-lg font-bold hover:bg-surface-variant" data-close-modal type="button">Cancel</button>
+          <button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-bold hover:bg-primary-container shadow-sm flex items-center gap-1.5" type="submit">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            Send Request Alert
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Message Donor -->
+  <div id="messageDonorModal" class="modal-backdrop">
+    <div class="modal-box p-md md:p-lg space-y-md">
+      <div class="flex justify-between items-center pb-2 border-b border-surface-variant">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary text-[28px]">chat</span>
+          <div>
+            <h3 class="text-headline-md font-bold text-on-surface">Message Donor</h3>
+            <p class="text-body-sm text-secondary">Direct message to <strong id="msgModalDonorName" class="text-primary">Donor</strong></p>
+          </div>
+        </div>
+        <button class="text-secondary hover:text-on-surface p-1 rounded-lg" data-close-modal>
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+
+      <form id="messageDonorForm" class="space-y-sm">
+        <div class="space-y-1">
+          <label class="form-label" for="msgSender">Your Name / Clinic *</label>
+          <input id="msgSender" class="form-input" placeholder="Your Name or Medical Facility" required type="text"/>
+        </div>
+        <div class="space-y-1">
+          <label class="form-label" for="msgContent">Message *</label>
+          <textarea id="msgContent" class="form-input" rows="4" placeholder="Hi, we are coordinating blood donation for a patient in need of your blood type. Are you available this week?" required></textarea>
+        </div>
+        <div class="flex justify-end gap-sm pt-2">
+          <button class="px-4 py-2 bg-surface-container text-secondary rounded-lg font-bold hover:bg-surface-variant" data-close-modal type="button">Cancel</button>
+          <button class="px-6 py-2 bg-tertiary text-on-tertiary rounded-lg font-bold hover:bg-tertiary-container shadow-sm flex items-center gap-1.5" type="submit">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            Send Message
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/find-donors.js"></script>
+</body>
+</html>

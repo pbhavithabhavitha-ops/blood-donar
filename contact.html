@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Contact BloodLink - 24/7 Emergency Support & FAQs</title>
+  <meta name="description" content="Get in touch with BloodLink emergency coordinators, support teams, or regional partner blood banks."/>
+
+  <!-- Tailwind CSS & Plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Custom Design Tokens & Styles -->
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#dadada",
+            "on-error": "#ffffff",
+            "secondary": "#5d5f5f",
+            "secondary-fixed-dim": "#c6c6c7",
+            "tertiary-container": "#0770cc",
+            "on-secondary-fixed-variant": "#454747",
+            "primary": "#af101a",
+            "secondary-container": "#dfe0e0",
+            "outline": "#8f6f6c",
+            "surface": "#f9f9f9",
+            "inverse-on-surface": "#f1f1f1",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#1a1c1c",
+            "surface-variant": "#e2e2e2",
+            "on-primary-fixed-variant": "#930010",
+            "surface-container-low": "#f3f3f3",
+            "surface-bright": "#f9f9f9",
+            "on-tertiary-fixed": "#001c3a",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#410003",
+            "on-tertiary-container": "#f0f4ff",
+            "primary-container": "#d32f2f",
+            "surface-container-highest": "#e2e2e2",
+            "tertiary": "#0058a2",
+            "surface-container-high": "#e8e8e8",
+            "on-surface-variant": "#5b403d",
+            "primary-fixed": "#ffdad6",
+            "on-background": "#1a1c1c",
+            "outline-variant": "#e4beba",
+            "primary-fixed-dim": "#ffb3ac",
+            "surface-container": "#eeeeee",
+            "background": "#f9f9f9",
+            "tertiary-fixed": "#d4e3ff",
+            "tertiary-fixed-dim": "#a5c8ff",
+            "error-container": "#ffdad6",
+            "on-secondary-container": "#616363",
+            "on-tertiary-fixed-variant": "#004786",
+            "secondary-fixed": "#e2e2e2",
+            "surface-tint": "#ba1a20",
+            "on-error-container": "#93000a",
+            "inverse-primary": "#ffb3ac",
+            "inverse-surface": "#2f3131",
+            "on-surface": "#1a1c1c",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#fff2f0",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xl": "80px",
+            "sm": "12px",
+            "base": "8px",
+            "container-max": "1200px",
+            "md": "24px",
+            "xs": "4px",
+            "lg": "48px",
+            "gutter": "24px",
+            "margin-mobile": "16px"
+          },
+          fontSize: {
+            "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+  
+  <!-- TopNavBar -->
+  <header class="bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.04)] sticky top-0 z-50 transition-all duration-200 ease-in-out border-b border-surface-variant/50">
+    <div class="flex justify-between items-center px-gutter max-w-container-max mx-auto h-20 w-full">
+      <a href="index.html" class="flex items-center gap-2 group cursor-pointer">
+        <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+        <span class="text-headline-md font-bold text-primary">BloodLink</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-md items-center font-semibold text-label-md">
+        <a class="text-secondary hover:text-primary transition-colors" href="index.html">Home</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="find-donors.html">Find Donors</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="register-donor.html">Register</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="emergency-request.html">Emergency</a>
+        <a class="text-secondary hover:text-primary transition-colors" href="about.html">About</a>
+        <a class="text-primary font-bold active-nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button data-action="donate-now" class="bg-primary hover:bg-primary-container text-on-primary font-bold text-label-md px-5 py-2.5 rounded-lg shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+          Donate Now
+        </button>
+      </div>
+
+      <div class="md:hidden flex items-center">
+        <button data-toggle="mobile-menu" class="text-on-surface p-2 rounded-lg hover:bg-surface-container" aria-label="Toggle Menu">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm">
+      <div class="bg-surface w-4/5 max-w-sm h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex justify-between items-center pb-4 border-b border-surface-variant mb-6">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+              <span class="text-headline-md font-bold text-primary">BloodLink</span>
+            </div>
+            <button id="close-drawer-btn" class="p-1 rounded-lg text-secondary hover:text-on-surface">
+              <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-4 font-semibold text-body-md">
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="index.html">Home</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="find-donors.html">Find Donors</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="register-donor.html">Register as Donor</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="emergency-request.html">Emergency Request</a>
+            <a class="text-secondary hover:text-primary py-2 pl-3" href="about.html">About Us</a>
+            <a class="text-primary py-2 border-l-4 border-primary pl-3 bg-primary-fixed/20 rounded-r" href="contact.html">Contact Us</a>
+          </nav>
+        </div>
+        <div class="pt-6 border-t border-surface-variant">
+          <button data-action="donate-now" class="w-full bg-primary hover:bg-primary-container text-on-primary font-bold py-3 rounded-lg text-center flex items-center justify-center gap-2 shadow-sm">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            Donate Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-gutter py-lg space-y-xl">
+    
+    <!-- Header Title -->
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+      <h1 class="text-headline-lg-mobile md:text-headline-xl font-bold text-on-background">Contact & Support</h1>
+      <p class="text-body-lg text-on-surface-variant">We're here 24/7 to support patients, donors, and hospital networks.</p>
+    </div>
+
+    <!-- Contact Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+      
+      <!-- Contact Form (Col 7) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-md md:p-lg border border-surface-variant shadow-surface-1 space-y-md">
+        <h2 class="text-headline-md font-bold text-primary flex items-center gap-2">
+          <span class="material-symbols-outlined">mail</span> Send us a Message
+        </h2>
+        <form id="contactForm" class="space-y-sm" onsubmit="event.preventDefault(); window.showToast('Thank you! Your message has been sent to our coordination team.', 'success', 'Message Received'); this.reset();">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+            <div>
+              <label class="form-label" for="contactName">Your Name *</label>
+              <input id="contactName" class="form-input" placeholder="Full Name" required type="text"/>
+            </div>
+            <div>
+              <label class="form-label" for="contactEmail">Email Address *</label>
+              <input id="contactEmail" class="form-input" placeholder="email@domain.com" required type="email"/>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="contactTopic">Inquiry Category</label>
+            <select id="contactTopic" class="form-input cursor-pointer">
+              <option value="donor-support">Donor Registration & Verification</option>
+              <option value="hospital-partnership">Hospital / Clinic Partnership</option>
+              <option value="emergency-coordination">Emergency Request Coordination</option>
+              <option value="technical">Technical Support</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="contactMessage">Message *</label>
+            <textarea id="contactMessage" class="form-input" rows="4" placeholder="How can we assist you?" required></textarea>
+          </div>
+          <button class="bg-primary hover:bg-primary-container text-on-primary font-bold text-label-md px-6 py-3 rounded-lg shadow-sm transition-all flex items-center gap-2 cursor-pointer" type="submit">
+            <span class="material-symbols-outlined text-[18px]">send</span> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Info & Hotline (Col 5) -->
+      <div class="lg:col-span-5 space-y-md">
+        
+        <!-- Emergency Dispatch Card -->
+        <div class="bg-error-container text-on-error-container rounded-2xl p-md md:p-lg border border-error/20 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 font-bold text-label-md uppercase tracking-wider text-error">
+            <span class="material-symbols-outlined text-[24px] urgent-pulse" style="font-variation-settings: 'FILL' 1;">emergency</span>
+            24/7 Medical Emergency Hotline
+          </div>
+          <p class="text-body-sm text-on-error-container leading-relaxed">
+            For critical medical dispatch or immediate patient matching support:
+          </p>
+          <a href="tel:18003662836" class="inline-flex items-center gap-2 bg-error text-white font-bold text-headline-md px-4 py-2.5 rounded-xl shadow hover:bg-on-error-container transition-colors">
+            <span class="material-symbols-outlined">call</span> 1-800-DONATE-NOW
+          </a>
+        </div>
+
+        <!-- Regional Offices Card -->
+        <div class="bg-white rounded-2xl p-md border border-surface-variant shadow-sm space-y-3">
+          <h3 class="text-headline-md font-semibold text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-tertiary">location_city</span> Headquarters
+          </h3>
+          <p class="text-body-sm text-on-surface-variant">
+            BloodLink Medical Technologies<br/>
+            750 5th Avenue, Suite 1400<br/>
+            New York, NY 10019
+          </p>
+          <div class="pt-2 border-t border-surface-variant flex flex-col gap-1 text-body-sm text-secondary">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-tertiary">mail</span> support@bloodlink.medical
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-tertiary">schedule</span> Live Support: 24 Hours / 7 Days
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="bg-surface-container-low rounded-2xl p-md md:p-lg border border-surface-variant shadow-sm space-y-md">
+      <h2 class="text-headline-md font-bold text-on-surface text-center">Frequently Asked Questions</h2>
+      <div class="max-w-3xl mx-auto space-y-sm">
+        
+        <details class="bg-white rounded-xl p-md border border-surface-variant cursor-pointer group">
+          <summary class="font-bold text-label-md text-on-surface flex justify-between items-center list-none">
+            <span>How does BloodLink verify donor information?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-surface-variant leading-relaxed">
+            All registered donors undergo automated phone/email verification. When a donation match occurs, our system coordinates directly with the receiving hospital or licensed blood bank.
+          </p>
+        </details>
+
+        <details class="bg-white rounded-xl p-md border border-surface-variant cursor-pointer group">
+          <summary class="font-bold text-label-md text-on-surface flex justify-between items-center list-none">
+            <span>Is there any fee to post an emergency blood request?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-surface-variant leading-relaxed">
+            No. BloodLink is 100% free for patients, hospitals, and voluntary donors. We believe life-saving healthcare connections should be universally accessible.
+          </p>
+        </details>
+
+        <details class="bg-white rounded-xl p-md border border-surface-variant cursor-pointer group">
+          <summary class="font-bold text-label-md text-on-surface flex justify-between items-center list-none">
+            <span>How quickly do donors respond to emergency alerts?</span>
+            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <p class="text-body-sm text-on-surface-variant mt-2 pt-2 border-t border-surface-variant leading-relaxed">
+            Over 85% of urgent emergency requests receive an initial donor response within 15 minutes across metropolitan areas.
+          </p>
+        </details>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-highest w-full py-lg px-gutter border-t border-surface-variant">
+    <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-md">
+      <div class="flex flex-col gap-sm">
+        <a href="index.html" class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+          <span class="text-headline-md font-bold text-primary">BloodLink</span>
+        </a>
+        <p class="text-body-sm text-secondary">© 2024 BloodLink Medical. All rights reserved. Life-saving connections.</p>
+      </div>
+      <div class="flex flex-col gap-2 md:pl-8">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Explore</h4>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="find-donors.html">Find Donors</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="register-donor.html">Register as Donor</a>
+        <a class="text-body-sm text-secondary hover:text-primary hover:underline" href="emergency-request.html">Emergency Request</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h4 class="font-bold text-label-md text-on-surface uppercase tracking-wider mb-2">Help</h4>
+        <p class="text-body-sm text-secondary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">phone</span> 1-800-DONATE-NOW
+        </p>
+        <p class="text-body-sm text-secondary flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm text-primary">mail</span> support@bloodlink.medical
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
